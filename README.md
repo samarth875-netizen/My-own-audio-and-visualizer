@@ -1,3 +1,4 @@
+<img width="2218" height="1132" alt="Screenshot 2026-12-26 214227" src="https://github.com/user-attachments/assets/4f859496-098e-49e0-a314-f8c28a0606eb" />
 # My own audio visualizer
 
 A tiny browser-based audio visualizer, built as a single `index.html` file while following the Hack Club audio visualizer tutorial (.
