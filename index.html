@@ -3,6 +3,20 @@
     <head>
         <meta charset="UTF-8">
         <title>My own audio visualizer</title>
+        <style>
+            body {
+                background: #0b0b14;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 14px;
+                padding-top: 40px;
+            }
+            canvas {
+                border-radius: 12px;
+                background: #0b0b14;
+            }
+        </style>
     </head>
 <body>
     <input type="file" id="file" accept="audio/*">
@@ -28,7 +42,8 @@ audioahhCtxsmthbruhidk = new AudioContext();
   analyzerahhmyahhbruhwhatistsjavapythonismucheasyahh = audioahhCtxsmthbruhidk.createAnalyser();
  source.connect( analyzerahhmyahhbruhwhatistsjavapythonismucheasyahh);
  analyzerahhmyahhbruhwhatistsjavapythonismucheasyahh.connect(audioahhCtxsmthbruhidk.destination);
-  analyzerahhmyahhbruhwhatistsjavapythonismucheasyahh.fftSize = 128;
+  analyzerahhmyahhbruhwhatistsjavapythonismucheasyahh.fftSize = 256;
+  analyzerahhmyahhbruhwhatistsjavapythonismucheasyahh.smoothingTimeConstant = 0.8;
   dataofsomefilesofsomefampeeps = new Uint8Array(analyzerahhmyahhbruhwhatistsjavapythonismucheasyahh.frequencyBinCount);
     draw();
 }
@@ -37,14 +52,20 @@ audioahhCtxsmthbruhidk.resume();
 function draw() {
 requestAnimationFrame(draw);
   analyzerahhmyahhbruhwhatistsjavapythonismucheasyahh.getByteFrequencyData(dataofsomefilesofsomefampeeps);
-  ctx.clearRect(0,0, canvas.width, canvas.height);
-  const barWidth = canvas.width/dataofsomefilesofsomefampeeps.length;
+  ctx.fillStyle = "rgba(11, 11, 20, 0.3)";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  const barWidth = canvas.width / dataofsomefilesofsomefampeeps.length;
   for (let i = 0; i < dataofsomefilesofsomefampeeps.length; i++) {
-         const height = dataofsomefilesofsomefampeeps[i];
+         const bassBoost = 1.5 - (i / dataofsomefilesofsomefampeeps.length) * 0.8;
+         let height = (dataofsomefilesofsomefampeeps[i] / 255) * canvas.height * bassBoost;
+         if (height > canvas.height) height = canvas.height;
+
+         const lightness = 35 + (dataofsomefilesofsomefampeeps[i] / 255) * 40;
+         ctx.fillStyle = `hsl(${i / dataofsomefilesofsomefampeeps.length * 300 + 190}, 80%, ${lightness}%)`;
 
          ctx.fillRect(
              i * barWidth,
-             canvas.height - height,
+             canvas.height / 2 - height / 2,
              barWidth - 1,
              height
          );
