@@ -1,0 +1,24 @@
+<!DOCTYPE html >
+<html lang ="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>My own audio visualizer</title>
+</head>
+<body>
+    <input type="file" id="file" accept="audio/*"
+<audio id="audio" controls></audio>
+<canvas id="canvas" width="800" height="300"></canvas>
+
+<script>
+const file = document.getElementById("file");
+const audio = document.getElementById("audio");
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getcontext("2d");
+file.onchange = () => {
+if (!file.files.length) return;
+audio.src = URL.createObjectURL(file.files[0]);
+};
+
+</script>
+</body>
+</html>
