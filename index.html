@@ -1,11 +1,11 @@
-<!DOCTYPE html >
-<html lang ="en">
+<!DOCTYPE html>
+<html lang="en">
     <head>
         <meta charset="UTF-8">
         <title>My own audio visualizer</title>
-</head>
+    </head>
 <body>
-    <input type="file" id="file" accept="audio/*"
+    <input type="file" id="file" accept="audio/*">
 <audio id="audio" controls></audio>
 <canvas id="canvas" width="800" height="300"></canvas>
 
@@ -13,11 +13,43 @@
 const file = document.getElementById("file");
 const audio = document.getElementById("audio");
 const canvas = document.getElementById("canvas");
-const ctx = canvas.getcontext("2d");
+const ctx = canvas.getContext("2d");
 file.onchange = () => {
 if (!file.files.length) return;
 audio.src = URL.createObjectURL(file.files[0]);
 };
+let audioahhCtxsmthbruhidk;
+let analyzerahhmyahhbruhwhatistsjavapythonismucheasyahh;
+let dataofsomefilesofsomefampeeps;
+audio.onplay = () => {
+if (!audioahhCtxsmthbruhidk) {
+audioahhCtxsmthbruhidk = new AudioContext();
+ const source = audioahhCtxsmthbruhidk.createMediaElementSource(audio);
+  analyzerahhmyahhbruhwhatistsjavapythonismucheasyahh = audioahhCtxsmthbruhidk.createAnalyser();
+ source.connect( analyzerahhmyahhbruhwhatistsjavapythonismucheasyahh);
+ analyzerahhmyahhbruhwhatistsjavapythonismucheasyahh.connect(audioahhCtxsmthbruhidk.destination);
+  analyzerahhmyahhbruhwhatistsjavapythonismucheasyahh.fftSize = 128;
+  dataofsomefilesofsomefampeeps = new Uint8Array(analyzerahhmyahhbruhwhatistsjavapythonismucheasyahh.frequencyBinCount);
+    draw();
+}
+audioahhCtxsmthbruhidk.resume();
+};
+function draw() {
+requestAnimationFrame(draw);
+  analyzerahhmyahhbruhwhatistsjavapythonismucheasyahh.getByteFrequencyData(dataofsomefilesofsomefampeeps);
+  ctx.clearRect(0,0, canvas.width, canvas.height);
+  const barWidth = canvas.width/dataofsomefilesofsomefampeeps.length;
+  for (let i = 0; i < dataofsomefilesofsomefampeeps.length; i++) {
+         const height = dataofsomefilesofsomefampeeps[i];
+
+         ctx.fillRect(
+             i * barWidth,
+             canvas.height - height,
+             barWidth - 1,
+             height
+         );
+     }
+  }
 
 </script>
 </body>
